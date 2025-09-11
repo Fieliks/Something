@@ -30,8 +30,25 @@ Tile::~Tile()
 {
 }
 
+//checks if mouse has clicked on the tile and updates the color 
 void Tile::update(sf::Vector2f& mousePosView, const bool lmb_pressed)
 {
+	this->pressed = false;
+	const sf::Color sc = this->shape.getFillColor();
+
+	if (this->shape.getGlobalBounds().contains(mousePosView))	//Hover
+	{
+		this->shape.setFillColor(sf::Color(sc.r, sc.g, sc.b, this->alphaHover));
+		if (lmb_pressed)	//mouse click
+		{
+			this->shape.setFillColor(sf::Color(sc.r, sc.g, sc.b, this->alphaPressed));
+			this->pressed = true;
+		}
+	}
+	else
+	{
+		this->shape.setFillColor(sf::Color(sc.r, sc.g, sc.b, this->alphaIdle));	 
+	}
 }
 
 void Tile::render(sf::RenderTarget& target)
